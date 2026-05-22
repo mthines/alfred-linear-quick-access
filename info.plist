@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.linear.quick-access</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>SCRIPT-FILTER-001</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>ACTION-SCRIPT-001</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Mads Thines</string>
+	<key>description</key>
+	<string>Quick access to Linear issues, teams, inbox and search — opens in the Linear desktop app</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Linear Quick Access</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>68</integer>
+				<key>keyword</key>
+				<string>l</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Looking up Linear...</string>
+				<key>script</key>
+				<string>./linear_workflow.sh "{query}"</string>
+				<key>subtext</key>
+				<string>Type an issue ID (e.g. ENG-123), a team key, or a keyword</string>
+				<key>title</key>
+				<string>Linear</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>SCRIPT-FILTER-001</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>./action.sh "{query}"</string>
+				<key>scriptfile</key>
+				<string></string>
+				<key>scriptargtype</key>
+				<integer>0</integer>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>ACTION-SCRIPT-001</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string># Linear Quick Access
+
+## Usage
+
+Type `l` followed by:
+- An issue ID (e.g. `ENG-123`) — opens in Linear desktop app
+- `my` — your open issues
+- `inbox` — your notifications
+- `team &lt;key&gt;` — open a team board
+- `search &lt;text&gt;` — search Linear issues
+- `projects`, `views`, `cycle`, `new`, `settings`
+- `refresh` — clear caches
+
+## Modifier Keys on Issues
+- Enter: Open in Linear desktop app
+- Cmd+Enter: Open in browser
+- Alt+Enter: Copy URL
+- Ctrl+Enter: Copy issue ID
+
+## Configuration
+- **Linear Workspace** — required: the slug from your Linear URL (e.g. `dash0` for `linear.app/dash0/...`). Auto-detected when an API key is set.
+- **Linear API Key** — optional; enables full-text search and issue title previews. Create one at https://linear.app/settings/api</string>
+	<key>uidata</key>
+	<dict>
+		<key>SCRIPT-FILTER-001</key>
+		<dict>
+			<key>xpos</key>
+			<integer>30</integer>
+			<key>ypos</key>
+			<integer>50</integer>
+		</dict>
+		<key>ACTION-SCRIPT-001</key>
+		<dict>
+			<key>xpos</key>
+			<integer>250</integer>
+			<key>ypos</key>
+			<integer>50</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>e.g. dash0 (the slug in linear.app/&lt;workspace&gt;/...)</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Your Linear workspace URL slug. Auto-detected when an API key is configured.</string>
+			<key>label</key>
+			<string>Linear Workspace</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>linear_workspace</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Optional — enables search and issue title preview</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Linear API key. Optional. Create one at linear.app/settings/api</string>
+			<key>label</key>
+			<string>Linear API Key</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>linear_api_key</string>
+		</dict>
+	</array>
+	<key>variables</key>
+	<dict/>
+	<key>variablesdontexport</key>
+	<array>
+		<string>linear_api_key</string>
+	</array>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://github.com/mthines/alfred-linear-quick-access</string>
+</dict>
+</plist>

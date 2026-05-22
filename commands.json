@@ -1,0 +1,88 @@
+[
+  {
+    "uid": "linear-inbox",
+    "title": "Inbox",
+    "subtitle": "Open your Linear inbox / notifications",
+    "arg": "https://linear.app/{workspace}/inbox",
+    "match": "inbox notifications notif"
+  },
+  {
+    "uid": "linear-my-issues",
+    "title": "My Issues",
+    "subtitle": "Open issues assigned to you",
+    "arg": "https://linear.app/{workspace}/my-issues",
+    "match": "my issues mine assigned me"
+  },
+  {
+    "uid": "linear-active-cycle",
+    "title": "Active Cycle",
+    "subtitle": "Open the current active cycle",
+    "arg": "https://linear.app/{workspace}/my-issues",
+    "match": "cycle current active sprint"
+  },
+  {
+    "uid": "linear-projects",
+    "title": "Projects",
+    "subtitle": "Open all Linear projects",
+    "arg": "https://linear.app/{workspace}/projects",
+    "match": "projects project"
+  },
+  {
+    "uid": "linear-initiatives",
+    "title": "Initiatives",
+    "subtitle": "Open Linear initiatives",
+    "arg": "https://linear.app/{workspace}/initiatives",
+    "match": "initiatives initiative roadmap"
+  },
+  {
+    "uid": "linear-views",
+    "title": "Views",
+    "subtitle": "Open your saved custom views",
+    "arg": "https://linear.app/{workspace}/views",
+    "match": "views view filters saved"
+  },
+  {
+    "uid": "linear-teams",
+    "title": "Teams",
+    "subtitle": "Open Linear teams",
+    "arg": "https://linear.app/{workspace}/teams",
+    "match": "teams team"
+  },
+  {
+    "uid": "linear-new-issue",
+    "title": "New Issue",
+    "subtitle": "Create a new issue in Linear",
+    "arg": "https://linear.app/{workspace}/new",
+    "match": "new issue create add"
+  },
+  {
+    "uid": "linear-search",
+    "title": "Search Linear",
+    "subtitle": "Open Linear search",
+    "arg": "https://linear.app/{workspace}/search",
+    "match": "search find"
+  },
+  {
+    "uid": "linear-settings",
+    "title": "Settings",
+    "subtitle": "Open Linear settings",
+    "arg": "https://linear.app/{workspace}/settings",
+    "match": "settings preferences config"
+  },
+  {
+    "uid": "linear-refresh",
+    "title": "Refresh Cache",
+    "subtitle": "Re-fetch teams, viewer and recent issues",
+    "arg": "REFRESH_CACHE",
+    "match": "refresh reload cache update sync",
+    "variables": { "action": "refresh" }
+  },
+  {
+    "uid": "linear-debug-log",
+    "title": "View Debug Log",
+    "subtitle": "Open the workflow debug log to diagnose issues",
+    "arg": "DEBUG_LOG",
+    "match": "debug log diagnose troubleshoot view error",
+    "variables": { "action": "open_log" }
+  }
+]
